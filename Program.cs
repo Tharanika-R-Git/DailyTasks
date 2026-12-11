@@ -1,81 +1,79 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-
-class ChainedHashTable
-{
-    private readonly List<KeyValuePair<string, string>>?[] buckets;
-    public ChainedHashTable(int capacity) => buckets = new List<KeyValuePair<string, string>>[capacity];
-
-    private int GetIndex(string key) => (key.GetHashCode() & 0x7fffffff) % buckets.Length;
-
-    public void Add(string key, string value)
-    {
-        int index = GetIndex(key);
-        buckets[index] ??= new List<KeyValuePair<string, string>>();
-        for (int i = 0; i < buckets[index]!.Count; i++)
-        {
-            if (buckets[index]![i].Key == key)
-            {
-                buckets[index]![i] = new KeyValuePair<string, string>(key, value);
-                return;
-            }
-        }
-        buckets[index]!.Add(new KeyValuePair<string, string>(key, value));
-    }
-
-    public bool TryGetValue(string key, out string? value)
-    {
-        int index = GetIndex(key);
-        if (buckets[index] != null)
-            foreach (var pair in buckets[index]!)
-                if (pair.Key == key) { value = pair.Value; return true; }
-        value = null;
-        return false;
-    }
-
-    public int BucketIndex(string key) => GetIndex(key);
-}
+using System.Linq;
 
 class Program
 {
+    static Dictionary<string, List<string>> graph = new();
+
+    static void AddService(string name) { if (!graph.ContainsKey(name)) graph[name] = new List<string>(); }
+    static void AddDependency(string before, string after)
+    {
+        AddService(before); AddService(after);
+        graph[before].Add(after); // before must deploy before after
+    }
+
+    static List<string> KahnOrder()
+    {
+        var indegree = graph.Keys.ToDictionary(x => x, _ => 0);
+        foreach (var edges in graph.Values) foreach (var next in edges) indegree[next]++;
+        var queue = new Queue<string>(indegree.Where(p => p.Value == 0).Select(p => p.Key));
+        var order = new List<string>();
+        while (queue.Count > 0)
+        {
+            string current = queue.Dequeue();
+            order.Add(current);
+            foreach (string next in graph[current])
+                if (--indegree[next] == 0) queue.Enqueue(next);
+        }
+        return order;
+    }
+
+    static bool HasCycleDfs()
+    {
+        var state = graph.Keys.ToDictionary(x => x, _ => 0); // 0=new, 1=active, 2=done
+        bool Visit(string node)
+        {
+            state[node] = 1;
+            foreach (string next in graph[node])
+            {
+                if (state[next] == 1) return true;
+                if (state[next] == 0 && Visit(next)) return true;
+            }
+            state[node] = 2;
+            return false;
+        }
+        foreach (string node in graph.Keys) if (state[node] == 0 && Visit(node)) return true;
+        return false;
+    }
+
+    static void DfsPrint(string node, HashSet<string> visited)
+    {
+        if (!visited.Add(node)) return;
+        Console.Write(node + " ");
+        foreach (string next in graph[node]) DfsPrint(next, visited);
+    }
+
     static void Main()
     {
-        var table = new ChainedHashTable(5);
-        // Find two distinct sample keys that map to the same bucket.
-        string first = "SKU-100", second = "SKU-101";
-        while (table.BucketIndex(first) != table.BucketIndex(second))
-            second += "X";
+        AddDependency("Cart", "Pricing");
+        AddDependency("Pricing", "Inventory");
+        AddDependency("Inventory", "Payment");
+        AddDependency("Payment", "Notification");
+        AddDependency("Cart", "User");
 
-        table.Add(first, "Wireless Mouse");
-        table.Add(second, "USB Keyboard");
-        Console.WriteLine($"Collision demonstration: '{first}' and '{second}' share bucket {table.BucketIndex(first)}.");
-        Console.WriteLine("Chaining stores both entries in the same bucket.");
-        Console.WriteLine("Lookup first SKU: " + (table.TryGetValue(first, out var product) ? product : "Not found"));
+        Console.WriteLine("Adjacency list:");
+        foreach (var item in graph) Console.WriteLine($"{item.Key} -> {string.Join(", ", item.Value)}");
 
-        const int count = 100_000;
-        var custom = new ChainedHashTable(200_003);
-        var builtIn = new Dictionary<string, string>(count);
-        for (int i = 0; i < count; i++)
-        {
-            string sku = "SKU-" + i;
-            custom.Add(sku, "Product-" + i);
-            builtIn[sku] = "Product-" + i;
-        }
+        var order = KahnOrder();
+        Console.WriteLine("\nBFS/Kahn deployment order: " + string.Join(" -> ", order));
+        Console.Write("DFS reachable from Cart: "); DfsPrint("Cart", new HashSet<string>()); Console.WriteLine();
+        Console.WriteLine("Cycle exists? " + HasCycleDfs());
 
-        string target = "SKU-99999";
-        var sw = Stopwatch.StartNew();
-        for (int i = 0; i < 10_000; i++) custom.TryGetValue(target, out _);
-        sw.Stop();
-        long customTicks = sw.ElapsedTicks;
-
-        sw.Restart();
-        for (int i = 0; i < 10_000; i++) builtIn.TryGetValue(target, out _);
-        sw.Stop();
-        long dictionaryTicks = sw.ElapsedTicks;
-
-        Console.WriteLine($"Custom chained table: {customTicks} stopwatch ticks for 10,000 lookups.");
-        Console.WriteLine($"Built-in Dictionary: {dictionaryTicks} stopwatch ticks for 10,000 lookups.");
-        Console.WriteLine("Timing is machine- and runtime-dependent; Dictionary is generally preferred for production.");
+        // Add a dependency back to Cart to demonstrate a circular dependency.
+        AddDependency("Notification", "Cart");
+        Console.WriteLine("\nAfter adding Notification -> Cart:");
+        Console.WriteLine("Cycle exists? " + HasCycleDfs());
+        Console.WriteLine("Topological order complete? " + (KahnOrder().Count == graph.Count));
     }
 }
