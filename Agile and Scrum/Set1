@@ -1,0 +1,269 @@
+
+
+## Question 1. Product Vision Statement and Scrum Roles
+
+### Product Vision Statement
+
+To develop a user-friendly online grocery delivery application that enables customers to browse products, compare prices, place orders, make secure payments, and track deliveries conveniently from home, while helping the supermarket improve customer satisfaction and operational efficiency.
+
+### Three Scrum Roles (Accountabilities)
+
+| Scrum role | Responsibility | One antipattern |
+|---|---|---|
+| Product Owner | Maximises product value, communicates the Product Goal, and orders the Product Backlog. | Accepting every stakeholder request without prioritising or making trade-offs. |
+| Scrum Master | Establishes Scrum, coaches the team, and helps remove impediments. | Acting as a traditional project manager who assigns every task and controls Developers. |
+| Developers | Create a usable Increment each Sprint and own the plan for completing the work. | Working in isolated silos and avoiding shared responsibility for the Increment. |
+
+**Note:** Scrum formally defines Product Owner, Scrum Master and Developers as accountabilities.
+
+---
+
+## Question 2. Create at Least Three Epics and Twelve User Stories
+
+User stories follow this format:
+
+**As a [user], I want [capability], so that [benefit].**
+
+### Epic 1 – Browse and Search
+
+| ID | User story |
+|---|---|
+| US01 | As a customer, I want to view grocery categories, so that I can easily find products. |
+| US02 | As a customer, I want to search for groceries by name, so that I can quickly locate products. |
+| US03 | As a customer, I want to filter products by price and category, so that I can find products within my budget. |
+| US04 | As a customer, I want to view product details and availability, so that I can make an informed purchasing decision. |
+
+### Epic 2 – Cart and Checkout
+
+| ID | User story |
+|---|---|
+| US05 | As a customer, I want to add products to my cart, so that I can purchase multiple items together. |
+| US06 | As a customer, I want to update product quantities in my cart, so that I can control how many items I purchase. |
+| US07 | As a customer, I want to select a delivery address, so that my groceries reach the correct location. |
+| US08 | As a customer, I want to pay using an available online payment method, so that I can complete my order securely. |
+
+### Epic 3 – Delivery and Order Tracking
+
+| ID | User story |
+|---|---|
+| US09 | As a customer, I want to receive an order confirmation, so that I know my order was placed successfully. |
+| US10 | As a customer, I want to track my order status, so that I know the delivery progress. |
+| US11 | As a customer, I want to receive delivery notifications, so that I know when my groceries are expected to arrive. |
+| US12 | As a customer, I want to view my previous orders, so that I can review my purchase history. |
+
+---
+
+## Question 3. Apply INVEST to Every Story and Rewrite at Least Two Stories That Fail
+
+### Meaning of INVEST
+
+- **I – Independent:** The story can be developed with minimal dependency on other stories.
+- **N – Negotiable:** The story describes the requirement, not a fixed technical solution.
+- **V – Valuable:** The story provides value to the user or business.
+- **E – Estimable:** The team has enough information to estimate the work.
+- **S – Small:** The story is small enough to complete within a Sprint.
+- **T – Testable:** The story has clear conditions that can be verified.
+
+### INVEST Checklist
+
+| Story | Independent | Negotiable | Valuable | Estimable | Small | Testable |
+|---|---|---|---|---|---|---|
+| US01 – View categories | Yes | Yes | Yes | Yes | Yes | Yes |
+| US02 – Search products | Yes | Yes | Yes | Yes | Yes | Yes |
+| US03 – Filter products | Yes | Yes | Yes | Yes | Yes | Yes |
+| US04 – View product details | Yes | Yes | Yes | Yes | Yes | Yes |
+| US05 – Add to cart | Yes | Yes | Yes | Yes | Yes | Yes |
+| US06 – Update quantities | Yes | Yes | Yes | Yes | Yes | Yes |
+| US07 – Select delivery address | Yes | Yes | Yes | Yes | Yes | Yes |
+| US08 – Online payment | Yes* | Yes | Yes | Yes* | Yes* | Yes |
+| US09 – Order confirmation | Yes | Yes | Yes | Yes | Yes | Yes |
+| US10 – Track order | Yes | Yes | Yes | Yes | Yes | Yes |
+| US11 – Delivery notifications | Yes | Yes | Yes | Yes | Yes | Yes |
+| US12 – Order history | Yes | Yes | Yes | Yes | Yes | Yes |
+
+**Note about US08:** Payment integration may depend on payment-provider access, security requirements and agreed payment methods. These assumptions must be clarified before the story is considered Ready.
+
+### Rewrite of Story 1
+
+**Original weak story:**
+
+As a customer, I want the complete grocery application, so that I can buy groceries.
+
+**Why it fails:**
+- It is too large and combines many features.
+- It cannot be estimated reliably as one story.
+- It does not describe one specific user outcome.
+
+**Rewritten story:**
+
+As a customer, I want to search groceries by product name, so that I can quickly find the items I need.
+
+### Rewrite of Story 2
+
+**Original weak story:**
+
+As a customer, I want the application to be fast and good, so that I have a nice experience.
+
+**Why it fails:**
+- The words “fast” and “good” are vague.
+- There is no measurable or testable condition.
+- The expected outcome is unclear.
+
+**Rewritten story:**
+
+As a customer, I want search results to appear within two seconds under agreed normal test conditions, so that I can find products without unnecessary waiting.
+
+The performance target should be confirmed by the Product Owner and Developers.
+
+---
+
+## Question 4. Write Given / When / Then Acceptance Criteria for Five Stories
+
+Acceptance criteria define the conditions that must be satisfied for a user story to be accepted.
+
+### US01 – View Grocery Categories
+
+- **Given** the customer has opened the application,
+- **When** the customer visits the home page,
+- **Then** the application displays the available grocery categories.
+
+### US02 – Search Groceries
+
+- **Given** grocery products exist in the catalogue,
+- **When** the customer enters a product name in the search box,
+- **Then** the application displays products matching the search term.
+- **And** if no products match, the application displays a clear “No products found” message.
+
+### US05 – Add Products to Cart
+
+- **Given** a product is available for purchase,
+- **When** the customer selects “Add to Cart,”
+- **Then** the product is added to the cart and the cart quantity is updated.
+
+### US08 – Online Payment (Negative Scenario)
+
+- **Given** the customer has items in the cart and is on the payment step,
+- **When** the payment provider rejects the payment details or transaction,
+- **Then** the order is not marked as paid,
+- **And** the customer sees an appropriate failure message and can retry using an available method.
+
+### US10 – Track Order
+
+- **Given** the customer has placed an order successfully,
+- **When** the customer opens the order-tracking page,
+- **Then** the latest available order status is displayed.
+
+---
+
+## Question 5. Prioritise the Backlog Using MoSCoW and Estimate with Fibonacci Story Points
+
+### MoSCoW Prioritisation
+
+- **Must Have:** Essential functionality required for the release.
+- **Should Have:** Important functionality that is not essential for the initial release.
+- **Could Have:** Useful additional functionality if time and capacity permit.
+- **Won't Have this time:** Functionality explicitly excluded from the current release.
+
+### Fibonacci Story Points
+
+The team uses the values **1, 2, 3, 5, 8 and 13** to estimate relative effort, complexity and uncertainty.
+
+### Prioritised and Estimated Backlog
+
+| ID | User story | MoSCoW priority | Story points |
+|---|---|---:|---:|
+| US01 | View grocery categories | Must | 2 |
+| US02 | Search groceries | Must | 3 |
+| US03 | Filter products | Should | 3 |
+| US04 | View product details | Must | 2 |
+| US05 | Add products to cart | Must | 3 |
+| US06 | Update cart quantities | Must | 2 |
+| US07 | Select delivery address | Must | 3 |
+| US08 | Online payment | Must | 8 |
+| US09 | Order confirmation | Must | 2 |
+| US10 | Track order | Should | 5 |
+| US11 | Delivery notifications | Could | 3 |
+| US12 | View order history | Could | 3 |
+| | **Total** | | **39 points** |
+
+No Won't Have story is included in this initial 12-story backlog. The Product Owner can explicitly record additional ideas as Won't Have for the current release.
+
+### Reference Story
+
+**US01 – View Grocery Categories: 2 story points**
+
+**Justification:** This is a simple and well-understood story with limited complexity. The team can use it as a baseline and compare the complexity of other stories against it.
+
+### Planning Poker Example – US08 Online Payment
+
+1. The Product Owner explains the story and acceptance criteria.
+2. Each Developer independently selects a Fibonacci estimate.
+3. The team reveals the estimates at the same time.
+4. Example first-round estimates are 5, 8 and 8 points.
+5. Developers discuss the differences. The higher estimate considers payment-provider integration, security and payment-failure handling.
+6. After discussion, the team agrees on **8 story points**.
+
+**Important:** These are illustrative estimates. In a real Planning Poker session, the team must discuss the scope and reach its own estimate.
+
+---
+
+## Question 6. Publish Epics and Stories on a JIRA Board and Record DoR / DoD
+
+### JIRA Project Setup
+
+**Project name:** Online Grocery Delivery Application  
+**Project type:** Scrum
+
+### Create These Epics
+
+1. Browse and Search
+2. Cart and Checkout
+3. Delivery and Order Tracking
+
+Create the 12 user stories from Question 2 and associate each story with its corresponding epic.
+
+Enter the MoSCoW priorities and story-point estimates from Question 5.
+
+### Suggested JIRA Workflow
+
+`To Do → In Progress → In Review → Done`
+
+### Definition of Ready (DoR)
+
+A user story is Ready for Sprint Planning when:
+
+- [ ] The user story is written clearly in As a / I want / So that format.
+- [ ] The intended user and business value are understood.
+- [ ] Acceptance criteria are documented and testable.
+- [ ] Dependencies, assumptions and external access requirements are identified.
+- [ ] The story has been discussed and estimated by the Developers.
+- [ ] The story is small enough to be completed within a Sprint.
+- [ ] The team understands the expected outcome.
+
+### Definition of Done (DoD)
+
+A user story is Done when:
+
+- [ ] Implementation is complete.
+- [ ] Code review is completed according to the team's review practice.
+- [ ] Relevant automated unit tests pass.
+- [ ] Relevant integration tests pass.
+- [ ] Acceptance criteria have been verified.
+- [ ] No unresolved critical defects remain.
+- [ ] Required documentation is updated.
+- [ ] The Increment meets the team's quality and security standards.
+
+---
+
+## Final Summary
+
+| Question | Deliverable |
+|---|---|
+| Q1 | Product vision, three Scrum roles and one antipattern for each |
+| Q2 | Three epics and twelve user stories |
+| Q3 | INVEST checklist for all stories and two rewritten examples |
+| Q4 | Given / When / Then acceptance criteria for five stories, including a negative scenario |
+| Q5 | MoSCoW prioritisation, Fibonacci estimates, reference story and Planning Poker discussion |
+| Q6 | JIRA project structure, Definition of Ready and Definition of Done |
+
+**Set 1 is covered in this single document.** Create the actual JIRA board and capture its screenshots separately to complete the practical deliverables.
