@@ -1,0 +1,382 @@
+
+## Q1. Product Vision and Agile Approach
+
+### Product Vision Statement
+
+To provide a secure, reliable, and user-friendly Insurance Claims Portal that enables customers to submit and track insurance claims online, upload supporting documents, receive timely updates, and communicate with claim officers, while helping insurance employees process claims efficiently and transparently.
+
+### Scrum Roles and Responsibilities
+
+| Scrum accountability | Responsibilities in the Insurance Claims Portal | Example |
+|---|---|---|
+| Product Owner | Defines the product vision, manages and prioritizes the Product Backlog, clarifies requirements, and maximizes product value. | Prioritizes online claim registration and claim-status tracking because they provide high value to customers. |
+| Scrum Master | Ensures Scrum is understood and followed, facilitates Scrum events, removes impediments, and helps the team improve continuously. | Helps resolve a delay caused by unavailable test data or a dependency on the document-storage service. |
+| Developers | Design, develop, test, integrate, and deliver a usable Increment that meets the Definition of Done. | Build claim registration, document upload, validation, and status-tracking functionality. |
+
+### Common Scrum Anti-patterns
+
+| Role | Anti-pattern | Why it is a problem | Better practice |
+|---|---|---|---|
+| Product Owner | Frequently changes priorities during an active Sprint without discussing the impact with the team. | Causes interruptions and makes the Sprint Goal difficult to achieve. | Discuss urgent changes with the Developers and Product Owner; normally place new work in the Product Backlog for future prioritization. |
+| Scrum Master | Acts as a task manager and assigns every task to individual Developers. | Reduces team ownership and self-management. | Facilitate collaboration and allow Developers to decide how to complete the work. |
+| Developers | Work in silos and integrate their code only at the end of the Sprint. | Integration problems are discovered late and may prevent a Done Increment. | Collaborate continuously, integrate frequently, and test throughout the Sprint. |
+
+---
+
+## Q2. Identify Epics and Create User Stories
+
+An **Epic** is a large body of work that can be divided into smaller user stories. The following epics cover the main capabilities of the Insurance Claims Portal.
+
+### Epic 1: Customer Registration and Claim Submission
+
+**Description:** Enable customers to access the portal, enter policy and incident details, and register an insurance claim.
+
+| Story ID | User story |
+|---|---|
+| US01 | As a customer, I want to register an account using my email address and mobile number so that I can access the insurance portal. |
+| US02 | As a customer, I want to log in securely so that I can view and manage my insurance claims. |
+| US03 | As a customer, I want to enter my policy number and incident details so that I can register a new claim. |
+| US04 | As a customer, I want to receive a unique claim reference number after successful submission so that I can identify and track my claim. |
+
+### Epic 2: Supporting Document Management
+
+**Description:** Allow customers to upload and manage documents required for claim verification.
+
+| Story ID | User story |
+|---|---|
+| US05 | As a customer, I want to upload supporting documents such as bills, photographs, and reports so that the insurer can verify my claim. |
+| US06 | As a customer, I want to view the documents uploaded for my claim so that I can confirm what I have submitted. |
+| US07 | As a customer, I want to replace an incorrect document before claim review so that the claim officer receives the correct information. |
+
+### Epic 3: Claim Tracking and Communication
+
+**Description:** Give customers visibility into claim progress and allow them to receive updates.
+
+| Story ID | User story |
+|---|---|
+| US08 | As a customer, I want to view the current status of my claim so that I know whether it is submitted, under review, approved, or rejected. |
+| US09 | As a customer, I want to receive notifications when my claim status changes so that I do not have to check the portal repeatedly. |
+| US10 | As a customer, I want to view comments or requests for additional information from the claim officer so that I can respond to them. |
+
+### Epic 4: Claim Assessment and Administration
+
+**Description:** Enable claim officers to review submitted claims, request information, and make decisions.
+
+| Story ID | User story |
+|---|---|
+| US11 | As a claim officer, I want to view a list of assigned claims so that I can manage my workload. |
+| US12 | As a claim officer, I want to review claim details and supporting documents so that I can assess the claim. |
+| US13 | As a claim officer, I want to request additional information from a customer so that missing details can be collected before making a decision. |
+| US14 | As a claim officer, I want to approve or reject a claim with a recorded reason so that the decision is transparent and traceable. |
+
+---
+
+## Q3. Apply INVEST Principles to User Stories
+
+INVEST is a checklist used to evaluate the quality of user stories.
+
+| Principle | Meaning |
+|---|---|
+| Independent | The story should be as independent as reasonably possible from other stories. |
+| Negotiable | The story describes the need, not a fixed implementation; details can be discussed. |
+| Valuable | The story should provide value to a user or stakeholder. |
+| Estimable | The team should have enough information to estimate the effort. |
+| Small | The story should be small enough to complete within a Sprint. |
+| Testable | The story should have clear conditions that can be verified. |
+
+### INVEST Review of the Insurance Claims Portal Stories
+
+| Story ID | Independent | Negotiable | Valuable | Estimable | Small | Testable | Review |
+|---|---|---|---|---|---|---|---|
+| US01 – Customer registration | Yes | Yes | Yes | Yes | Yes | Yes | Good |
+| US02 – Secure login | Yes | Yes | Yes | Yes | Yes | Yes | Good |
+| US03 – Enter claim details | Mostly | Yes | Yes | Yes | Yes | Yes | Good; clarify mandatory fields and policy validation. |
+| US04 – Claim reference number | Mostly | Yes | Yes | Yes | Yes | Yes | Good; depends on successful claim submission. |
+| US05 – Upload documents | Mostly | Yes | Yes | Yes | Yes | Yes | Good; define file types, size limits, and upload errors. |
+| US06 – View uploaded documents | Mostly | Yes | Yes | Yes | Yes | Yes | Good; clarify which document details are displayed. |
+| US07 – Replace incorrect document | Mostly | Yes | Yes | Yes | Yes | Yes | Good; define when replacement is allowed. |
+| US08 – Track claim status | Mostly | Yes | Yes | Yes | Yes | Yes | Good; define the allowed status values and visibility rules. |
+| US09 – Status notifications | No, depends on status changes | Yes | Yes | Yes | Yes | Yes | Good after the claim-status event is available. |
+| US10 – View officer comments | Mostly | Yes | Yes | Yes | Yes | Yes | Good; clarify how new requests are displayed. |
+| US11 – View assigned claims | Yes | Yes | Yes | Yes | Yes | Yes | Good |
+| US12 – Review claim and documents | Mostly | Yes | Yes | Yes | Yes | Yes | Good; may be split if review workflow becomes too large. |
+| US13 – Request additional information | Mostly | Yes | Yes | Yes | Yes | Yes | Good; define how the customer is notified. |
+| US14 – Approve or reject claim | Mostly | Yes | Yes | Yes | Yes | Yes | Good; define decision permissions and mandatory rejection reason. |
+
+**Note:** Some stories have natural workflow dependencies. For example, a customer must submit a claim before tracking it. INVEST does not mean that every story must have no relationship with any other story; it means avoid unnecessary technical or scheduling dependencies and keep stories independently valuable where possible.
+
+### Examples of Improving Poorly Written Stories
+
+**Poor story 1:**  
+“As a user, I want the system to manage claims.”
+
+**Problem:** It is too broad, does not identify a specific user goal, and cannot be estimated or tested easily.
+
+**Improved story:**  
+“As a customer, I want to submit my policy number and incident details so that I can register an insurance claim online.”
+
+**Poor story 2:**  
+“As a developer, I want to create a document-upload API using a particular cloud storage service.”
+
+**Problem:** It describes a technical implementation rather than a user or business outcome.
+
+**Improved story:**  
+“As a customer, I want to upload supporting documents for my claim so that the claim officer can verify the incident.”
+
+---
+
+## Q4. Define Acceptance Criteria Using Given–When–Then
+
+Acceptance criteria describe the conditions that must be satisfied for a user story to be accepted. Given–When–Then makes the expected behaviour clear and testable.
+
+### US03 – Enter Policy and Incident Details
+
+**Scenario 1: Valid claim details**
+
+- **Given** the customer is logged in and has an active eligible policy
+- **When** the customer enters a valid policy number, incident date, incident type, and incident description and submits the form
+- **Then** the system should validate the information and proceed with claim registration.
+
+**Scenario 2: Invalid policy number**
+
+- **Given** the customer is on the claim registration page
+- **When** the customer enters a policy number that does not exist or is not eligible
+- **Then** the system should display a clear validation message and should not create the claim.
+
+**Scenario 3: Missing mandatory details**
+
+- **Given** the customer is on the claim registration page
+- **When** the customer leaves one or more mandatory fields empty and submits the form
+- **Then** the system should highlight the missing fields and ask the customer to complete them.
+
+### US05 – Upload Supporting Documents
+
+**Scenario 1: Successful upload**
+
+- **Given** the customer has opened an existing claim
+- **When** the customer selects a supported file within the permitted size limit and uploads it
+- **Then** the system should store the document and display it in the claim's document list.
+
+**Scenario 2: Unsupported file type**
+
+- **Given** the customer is on the document-upload page
+- **When** the customer selects a file type that is not supported
+- **Then** the system should reject the file and display the accepted file formats.
+
+**Scenario 3: File exceeds the size limit**
+
+- **Given** the customer is uploading a supporting document
+- **When** the selected file exceeds the configured maximum file size
+- **Then** the system should prevent the upload and display a message explaining the size restriction.
+
+### US08 – View Claim Status
+
+**Scenario 1: View an existing claim**
+
+- **Given** the customer is logged in and has submitted a claim
+- **When** the customer opens the claim details page
+- **Then** the system should display the latest claim status and relevant status information.
+
+**Scenario 2: Claim does not belong to the customer**
+
+- **Given** the customer is logged in
+- **When** the customer attempts to access a claim that does not belong to their account
+- **Then** the system should deny access and should not reveal the claim details.
+
+### US14 – Approve or Reject a Claim
+
+**Scenario 1: Approve a claim**
+
+- **Given** a claim officer is authorized and the claim is under review
+- **When** the officer approves the claim
+- **Then** the system should update the claim status to Approved and record the decision details.
+
+**Scenario 2: Reject a claim without a reason**
+
+- **Given** a claim officer is reviewing a claim
+- **When** the officer selects Reject without entering a mandatory rejection reason
+- **Then** the system should prevent the decision from being submitted and display a validation message.
+
+**Scenario 3: Unauthorized user attempts a decision**
+
+- **Given** a user does not have claim-officer permissions
+- **When** that user attempts to approve or reject a claim
+- **Then** the system should deny the action and keep the claim status unchanged.
+
+---
+
+## Q5. Prioritize and Estimate the Product Backlog
+
+### MoSCoW Prioritization
+
+MoSCoW is a prioritization technique used to classify requirements based on their importance.
+
+| Priority | Meaning | Insurance Claims Portal examples |
+|---|---|---|
+| Must Have | Essential for the first usable release. | Customer login, claim submission, claim reference number, document upload, claim review, and decision recording. |
+| Should Have | Important, but the release can function without it temporarily. | Claim-status notifications and customer view of officer comments. |
+| Could Have | Useful enhancement that can be delivered if time permits. | Document replacement and additional claim-list filters. |
+| Won't Have (this release) | Not planned for the current release. | Advanced predictive claim analytics or automated fraud-risk scoring. |
+
+### Fibonacci Story Point Scale
+
+Story points represent the relative effort, complexity, and uncertainty involved in completing a story. A common Fibonacci scale is:
+
+**1, 2, 3, 5, 8, 13**
+
+A larger number indicates greater relative complexity or uncertainty. Story points are not hours or days.
+
+### Estimated Product Backlog
+
+The following estimates are illustrative. The Scrum Team should agree on final estimates during backlog refinement or Sprint Planning.
+
+| Story ID | User story summary | Priority | Story points |
+|---|---|---:|---:|
+| US01 | Customer registration | Must Have | 3 |
+| US02 | Secure login | Must Have | 3 |
+| US03 | Enter policy and incident details | Must Have | 5 |
+| US04 | Generate claim reference number | Must Have | 2 |
+| US05 | Upload supporting documents | Must Have | 5 |
+| US06 | View uploaded documents | Should Have | 3 |
+| US07 | Replace incorrect document | Could Have | 3 |
+| US08 | View claim status | Must Have | 3 |
+| US09 | Receive status notifications | Should Have | 5 |
+| US10 | View claim officer comments | Should Have | 3 |
+| US11 | Claim officer views assigned claims | Must Have | 3 |
+| US12 | Claim officer reviews claim and documents | Must Have | 5 |
+| US13 | Claim officer requests additional information | Should Have | 3 |
+| US14 | Claim officer approves or rejects claim | Must Have | 5 |
+| | **Total** | | **54 points** |
+
+### Reference Story
+
+Use **US01 – Customer registration** as a reference story and assign it **3 story points**.
+
+The team can compare other stories against it:
+
+- A story requiring similar effort and complexity may receive 3 points.
+- A smaller and simpler story may receive 1 or 2 points.
+- A story with more workflow, validation, or integration complexity may receive 5 or 8 points.
+
+### Example: Planning Poker for US05 – Upload Supporting Documents
+
+Suppose three Developers estimate the document-upload story:
+
+| Developer | Initial estimate | Reason |
+|---|---:|---|
+| Developer A | 5 | Considers basic upload and validation. |
+| Developer B | 8 | Considers file-size checks, file-type validation, storage integration, and error handling. |
+| Developer C | 8 | Considers security, storage failures, and upload status handling. |
+
+**Discussion:** The team discusses the difference between 5 and 8. They confirm that the story includes file validation, secure storage, and error handling.
+
+**Final estimate:** The team agrees on **8 story points** if all these requirements are included. If the team decides to deliver a smaller first version, it may split the story and estimate the smaller stories separately.
+
+---
+
+## Q6. Set Up the Scrum Board in JIRA
+
+JIRA can be used to manage the Product Backlog, plan Sprints, assign work, and track progress.
+
+### Step 1: Create a Project
+
+1. Log in to JIRA.
+2. Select **Projects** and create a new project.
+3. Choose a Scrum project template.
+4. Enter the project name: **Insurance Claims Portal**.
+5. Create the project and open its Scrum board.
+
+### Step 2: Create Epics
+
+Create the following four epics:
+
+1. Customer Registration and Claim Submission
+2. Supporting Document Management
+3. Claim Tracking and Communication
+4. Claim Assessment and Administration
+
+### Step 3: Add User Stories
+
+Create the 14 user stories from Q2 in the Product Backlog.
+
+For each story, add:
+- A clear summary and user-story description.
+- Acceptance criteria from Q4, where applicable.
+- Epic association.
+- Priority (Must Have, Should Have, or Could Have).
+- Story-point estimate from Q5.
+- Relevant labels or components, if needed.
+
+### Step 4: Configure the Workflow
+
+Use the following workflow:
+
+**To Do → In Progress → In Review → Done**
+
+| Status | Meaning |
+|---|---|
+| To Do | The story is ready to be picked up. |
+| In Progress | A Developer is actively working on the story. |
+| In Review | The implementation is awaiting peer review or testing. |
+| Done | The story meets the Definition of Done and its acceptance criteria. |
+
+### Step 5: Create a Sprint
+
+1. Open the Backlog.
+2. Create a Sprint.
+3. Select the highest-priority stories that the team believes it can complete.
+4. Set a Sprint Goal, for example: **Enable customers to register and submit an insurance claim with supporting documents.**
+5. Start the Sprint after the team agrees on the selected work and plan.
+
+### Definition of Ready (DoR)
+
+A user story is considered ready for Sprint Planning when it meets the team's agreed readiness criteria.
+
+- [ ] The story has a clear title and user-story description.
+- [ ] The user or stakeholder value is understood.
+- [ ] Acceptance criteria are written and testable.
+- [ ] Dependencies and assumptions are identified.
+- [ ] Required business rules are clarified.
+- [ ] The story is small enough to complete within a Sprint.
+- [ ] The team understands the story and can estimate it.
+
+### Definition of Done (DoD)
+
+A user story is considered Done only when the team's agreed quality criteria are satisfied.
+
+- [ ] Code is implemented according to the agreed requirements.
+- [ ] Code review is completed.
+- [ ] Unit tests are written and pass.
+- [ ] Integration tests are completed where applicable.
+- [ ] Acceptance criteria are satisfied.
+- [ ] Security and authorization checks are completed where applicable.
+- [ ] No critical or high-priority defects remain open.
+- [ ] The change is integrated into the agreed branch/build and relevant documentation is updated.
+
+### Evidence to Capture for the Assignment
+
+If screenshots are required by the assignment, capture your own JIRA project evidence:
+
+1. Project and Scrum board.
+2. Product Backlog showing the four epics and user stories.
+3. A user story showing its description and acceptance criteria.
+4. Story-point estimates and priorities.
+5. Sprint with its Sprint Goal and selected stories.
+6. Board showing issues in different workflow columns.
+
+**Important:** These are setup instructions and sample backlog details. They do not represent an already-created JIRA project or actual screenshots. Create the board in your own JIRA account and capture the evidence requested by your trainer.
+
+---
+
+## Final Summary
+
+| Question | Deliverable |
+|---|---|
+| Q1 | Product vision, Scrum accountabilities, responsibilities, and anti-patterns |
+| Q2 | Four epics and fourteen user stories |
+| Q3 | INVEST explanation, story evaluation, and improved story examples |
+| Q4 | Given–When–Then acceptance criteria, including negative scenarios |
+| Q5 | MoSCoW priorities, Fibonacci estimates, 54-point backlog, and Planning Poker example |
+| Q6 | JIRA setup steps, workflow, Definition of Ready, and Definition of Done |
+
+**End of Set 2 – Insurance Claims Portal**
